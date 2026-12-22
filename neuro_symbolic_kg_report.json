@@ -1,0 +1,778 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T00:29:22Z",
+    "db_path": "./neuro_symbolic_kg",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "similarity_threshold": 0.9,
+    "papers": [
+      {
+        "paper_id": "2612.30879",
+        "title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+        "url": "https://arxiv.org/pdf/2612.30879.pdf"
+      },
+      {
+        "paper_id": "2607.27259",
+        "title": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library",
+        "url": "https://arxiv.org/pdf/2607.27259.pdf"
+      },
+      {
+        "paper_id": "2611.36857",
+        "title": "Agentic Theorem Proving with Speculated IRs for Large-Scale RTL",
+        "url": "https://arxiv.org/pdf/2611.36857.pdf"
+      },
+      {
+        "paper_id": "2612.05654",
+        "title": "TensorLean: Formal Verification of Production GPU Kernels",
+        "url": "https://arxiv.org/pdf/2612.05654.pdf"
+      }
+    ],
+    "counts": {
+      "concepts": 24,
+      "claims": 15,
+      "claim_links": 9,
+      "shared_cross_paper_concepts": 2,
+      "multi_hop_monotonic_chains": 0,
+      "tightest_bound_frontiers": 3,
+      "explicit_contradictions": 0,
+      "regime_dependent_tensions": 0
+    },
+    "pipeline_stats": {
+      "seed_hydrated": 10,
+      "processed_new": 20,
+      "duplicate_triple": 0,
+      "no_claim": 15,
+      "ungrounded_or_invalid": 0,
+      "lean_rejected": 0,
+      "conflicts_or_cycles": 0,
+      "lean_calls": 3,
+      "ingested": 5
+    },
+    "rejection_breakdown": {}
+  },
+  "nodes": [
+    {
+      "name": "Accumulated_Proof_Knowledge",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2607.27259"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "CircuitProver",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2607.27259"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Combinational_Design",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2607.27259"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Constant_Carry_In",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Definition_Reuse",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Formalization",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Kogge_Stone_and_Ladner_Fischer_networks",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Module_Hierarchy_Preservation",
+      "degree": 2,
+      "in_degree": 0,
+      "out_degree": 2,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 2
+    },
+    {
+      "name": "O_n4_BDD_Bound",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Peak_Live_Nodes_Memory",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Polynomial_Verification_Cost",
+      "degree": 2,
+      "in_degree": 1,
+      "out_degree": 1,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 2
+    },
+    {
+      "name": "Proof_Time",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Reusable_Theorem_Library",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2607.27259"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Runtime",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Scalability",
+      "degree": 2,
+      "in_degree": 2,
+      "out_degree": 0,
+      "papers": [
+        "2611.36857",
+        "2612.05654"
+      ],
+      "claim_count": 2
+    },
+    {
+      "name": "Single_Cycle_Proof",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2607.27259"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Speculated_IRs",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Symbolic_Simulation_Time_Cost",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "TENSORLEAN_Auto_Invariant_Inference",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.05654"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "TheoremV",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2611.36857"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Upper_Bounds",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2612.30879"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "Verification_Time",
+      "degree": 4,
+      "in_degree": 4,
+      "out_degree": 0,
+      "papers": [
+        "2607.27259",
+        "2612.30879"
+      ],
+      "claim_count": 4
+    },
+    {
+      "name": "automated_invariant_inference",
+      "degree": 1,
+      "in_degree": 0,
+      "out_degree": 1,
+      "papers": [
+        "2612.05654"
+      ],
+      "claim_count": 1
+    },
+    {
+      "name": "verification_scalability",
+      "degree": 1,
+      "in_degree": 1,
+      "out_degree": 0,
+      "papers": [
+        "2612.05654"
+      ],
+      "claim_count": 1
+    }
+  ],
+  "claims": [
+    {
+      "id": "2607_27259_0ca2ba63d057",
+      "paper_id": "2607.27259",
+      "paper_title": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library",
+      "source": "CircuitProver",
+      "relation": "MONOTONIC_NEG",
+      "target": "Verification_Time",
+      "conditions": "General_Scope",
+      "summary": "CircuitProver reduces the verification time compared to the vanilla agent.",
+      "evidence_quote": "Compared with the vanilla agent, it reduces the average number of proof rounds by 50.0%, verification time by 23.2%, and proof LoC by 16.3%."
+    },
+    {
+      "id": "2607_27259_34ecbbf048e9",
+      "paper_id": "2607.27259",
+      "paper_title": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library",
+      "source": "Combinational_Design",
+      "relation": "REQUIRES",
+      "target": "Single_Cycle_Proof",
+      "conditions": "General_Scope",
+      "summary": "For combinational designs, the proof planning process requires focusing on proving the correctness of the underlying computation within one cycle.",
+      "evidence_quote": "For combinational designs, which do not involve state evolution across cycles, the agent focuses on proving the correctness of the underlying computation within one cycle."
+    },
+    {
+      "id": "2607_27259_58fd7921c200",
+      "paper_id": "2607.27259",
+      "paper_title": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library",
+      "source": "Reusable_Theorem_Library",
+      "relation": "MONOTONIC_NEG",
+      "target": "Verification_Time",
+      "conditions": "four processor-level modules",
+      "summary": "Using a reusable theorem library reduces verification time for processor-level modules.",
+      "evidence_quote": "CircuitProver reduces aggregate verification time...relative to the vanilla agent"
+    },
+    {
+      "id": "2607_27259_cb3d564c8c73",
+      "paper_id": "2607.27259",
+      "paper_title": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library",
+      "source": "Accumulated_Proof_Knowledge",
+      "relation": "MONOTONIC_NEG",
+      "target": "Verification_Time",
+      "conditions": "related verification tasks",
+      "summary": "Accumulated proof knowledge reduces verification time by 23.2% across related verification tasks.",
+      "evidence_quote": "Ablation studies show that accumulated proof knowledge reduces redundant proof construction across related verification tasks, reducing proof length by 16.3% and verification time by 23.2%."
+    },
+    {
+      "id": "2611_36857_19a56f5be3fc",
+      "paper_id": "2611.36857",
+      "paper_title": "Agentic Theorem Proving with Speculated IRs for Large-Scale RTL",
+      "source": "Speculated_IRs",
+      "relation": "MONOTONIC_NEG",
+      "target": "Runtime",
+      "conditions": "arithmetic_units",
+      "summary": "Speculated IRs reduce runtime by up to 47.6% on arithmetic units.",
+      "evidence_quote": "Speculated IRs cut runtime by up to 47.6% on arithmetic units and enable full proofs for fma and PicoRV32."
+    },
+    {
+      "id": "2611_36857_2497930a47c4",
+      "paper_id": "2611.36857",
+      "paper_title": "Agentic Theorem Proving with Speculated IRs for Large-Scale RTL",
+      "source": "Module_Hierarchy_Preservation",
+      "relation": "MONOTONIC_NEG",
+      "target": "Proof_Time",
+      "conditions": "flattened fmul RTL",
+      "summary": "Preserving module hierarchy reduces proof time compared to flattening the RTL.",
+      "evidence_quote": "While it still compiles, proof time increases from 7h 58m to 13h 20m."
+    },
+    {
+      "id": "2611_36857_94a1aded89cb",
+      "paper_id": "2611.36857",
+      "paper_title": "Agentic Theorem Proving with Speculated IRs for Large-Scale RTL",
+      "source": "Module_Hierarchy_Preservation",
+      "relation": "REQUIRES",
+      "target": "Definition_Reuse",
+      "conditions": "General_Scope",
+      "summary": "Preserving module hierarchy in the RTL-to-Lean compiler requires definition reuse to support sharing of definitions across module instances.",
+      "evidence_quote": "This allows module instances to share definitions, avoiding the code growth caused by fully expanding each instance."
+    },
+    {
+      "id": "2611_36857_d895da0bd223",
+      "paper_id": "2611.36857",
+      "paper_title": "Agentic Theorem Proving with Speculated IRs for Large-Scale RTL",
+      "source": "TheoremV",
+      "relation": "MONOTONIC_POS",
+      "target": "Scalability",
+      "conditions": "fmul, fdiv, fma, and CMAC",
+      "summary": "TheoremV surpasses HEC in scalability for verifying complex arithmetic benchmarks.",
+      "evidence_quote": "TheoremV avoids circuit unrolling by combining algebraic abstraction and inductive reasoning in Lean 4, closing endto-end proofs for fmul, fdiv, fma, and CMAC in 6h 48m to 29h 39m across all inputs."
+    },
+    {
+      "id": "2612_05654_7f686651c3f7",
+      "paper_id": "2612.05654",
+      "paper_title": "TensorLean: Formal Verification of Production GPU Kernels",
+      "source": "automated_invariant_inference",
+      "relation": "MONOTONIC_POS",
+      "target": "verification_scalability",
+      "conditions": "production kernels with symbolic bounds and data-dependent loops",
+      "summary": "Automated invariant inference and user-provided assertion hints scale verification of production kernels.",
+      "evidence_quote": "To scale this sound reasoning to production kernels, TEN- SORLEAN supports automated invariant inference and userprovided assertion hints."
+    },
+    {
+      "id": "2612_05654_83c12de2cdf0",
+      "paper_id": "2612.05654",
+      "paper_title": "TensorLean: Formal Verification of Production GPU Kernels",
+      "source": "TENSORLEAN_Auto_Invariant_Inference",
+      "relation": "MONOTONIC_POS",
+      "target": "Scalability",
+      "conditions": "FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel",
+      "summary": "Automatically inferring tile-loop invariants and decomposing proof goals via user-provided assertion hints improves scalability for verifying GPU kernels.",
+      "evidence_quote": "For scalability, TENSORLEAN further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints."
+    },
+    {
+      "id": "2612_30879_011382fe5e5f",
+      "paper_id": "2612.30879",
+      "paper_title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+      "source": "Constant_Carry_In",
+      "relation": "TIGHTENS",
+      "target": "Polynomial_Verification_Cost",
+      "conditions": "CoSA with n=2k",
+      "summary": "Using a constant carry-in in the CoSA tightens the polynomial verification cost to a lower order compared to previous bounds.",
+      "evidence_quote": "For the CoSA with n= 2k, every internal signal is the sum or the carry of a bit range with a constant carry-in, so Section V-A gives its size."
+    },
+    {
+      "id": "2612_30879_07d882f8de47",
+      "paper_id": "2612.30879",
+      "paper_title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+      "source": "Polynomial_Verification_Cost",
+      "relation": "TIGHTENS",
+      "target": "Verification_Time",
+      "conditions": "Ripple_Carry_Adder, Conditional_Sum_Adder, Carry_Lookahead_Adder",
+      "summary": "Proving polynomial verification cost for adders tightens the upper bound on verification time.",
+      "evidence_quote": "we prove exact BDD sizes, functional correctness and polynomial verification cost for the Ripple Carry Adder (RCA), the Conditional Sum Adder (CoSA) and the Carry Lookahead Adder (CLA) over any prefix network, for every width"
+    },
+    {
+      "id": "2612_30879_563866675b74",
+      "paper_id": "2612.30879",
+      "paper_title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+      "source": "Kogge_Stone_and_Ladner_Fischer_networks",
+      "relation": "TIGHTENS",
+      "target": "O_n4_BDD_Bound",
+      "conditions": "Kogge-Stone and Ladner-Fischer networks",
+      "summary": "The formalization in Lean 4 yields tighter upper bounds of O(n3) instead of O(n4) for the Kogge-Stone and Ladner-Fischer networks.",
+      "evidence_quote": "We show tighter upper bounds for several adders, e.g., O(n3) instead of O(n4) for the Kogge-Stone and Ladner- Fischer networks"
+    },
+    {
+      "id": "2612_30879_6038f2b7266b",
+      "paper_id": "2612.30879",
+      "paper_title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+      "source": "Symbolic_Simulation_Time_Cost",
+      "relation": "MONOTONIC_POS",
+      "target": "Peak_Live_Nodes_Memory",
+      "conditions": "Circuit symbolic simulation using BDD ITE operations",
+      "summary": "Since each step of an ITE call creates at most one node, the memory measured by the peak number of live nodes is bounded by the time cost.",
+      "evidence_quote": "Since each step of an ITE call creates at most one node, the memory is bounded by the time."
+    },
+    {
+      "id": "2612_30879_983bbf0bf8e5",
+      "paper_id": "2612.30879",
+      "paper_title": "Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs",
+      "source": "Formalization",
+      "relation": "TIGHTENS",
+      "target": "Upper_Bounds",
+      "conditions": "Kogge-Stone and Ladner-Fischer networks",
+      "summary": "The formalization yields tighter upper bounds of O(n3) instead of O(n4) for Kogge-Stone and Ladner-Fischer networks.",
+      "evidence_quote": "The formalization yields tighter upper bounds, O(n3) instead of O(n4) for the Kogge-Stone and Ladner-Fischer networks"
+    }
+  ],
+  "claim_links": [
+    {
+      "from_claim": "2607_27259_0ca2ba63d057",
+      "to_claim": "2607_27259_cb3d564c8c73",
+      "link_type": "SHARES_CONCEPT"
+    },
+    {
+      "from_claim": "2607_27259_0ca2ba63d057",
+      "to_claim": "2612_30879_07d882f8de47",
+      "link_type": "TIGHTENS"
+    },
+    {
+      "from_claim": "2607_27259_0ca2ba63d057",
+      "to_claim": "2607_27259_58fd7921c200",
+      "link_type": "SHARES_CONCEPT"
+    },
+    {
+      "from_claim": "2607_27259_58fd7921c200",
+      "to_claim": "2607_27259_cb3d564c8c73",
+      "link_type": "SHARES_CONCEPT"
+    },
+    {
+      "from_claim": "2607_27259_58fd7921c200",
+      "to_claim": "2612_30879_07d882f8de47",
+      "link_type": "TIGHTENS"
+    },
+    {
+      "from_claim": "2611_36857_2497930a47c4",
+      "to_claim": "2611_36857_94a1aded89cb",
+      "link_type": "SHARES_CONCEPT"
+    },
+    {
+      "from_claim": "2611_36857_d895da0bd223",
+      "to_claim": "2612_05654_83c12de2cdf0",
+      "link_type": "SHARES_CONCEPT"
+    },
+    {
+      "from_claim": "2612_30879_011382fe5e5f",
+      "to_claim": "2612_30879_07d882f8de47",
+      "link_type": "TIGHTENS"
+    },
+    {
+      "from_claim": "2612_30879_07d882f8de47",
+      "to_claim": "2607_27259_cb3d564c8c73",
+      "link_type": "TIGHTENS"
+    }
+  ],
+  "analytics": {
+    "shared_concepts": [
+      {
+        "name": "Verification_Time",
+        "degree": 4,
+        "in_degree": 4,
+        "out_degree": 0,
+        "papers": [
+          "2607.27259",
+          "2612.30879"
+        ],
+        "claim_count": 4
+      },
+      {
+        "name": "Scalability",
+        "degree": 2,
+        "in_degree": 2,
+        "out_degree": 0,
+        "papers": [
+          "2611.36857",
+          "2612.05654"
+        ],
+        "claim_count": 2
+      }
+    ],
+    "near_miss_concepts": [
+      {
+        "concept_a": "Polynomial_Verification_Cost",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Verification_Time",
+        "papers_b": [
+          "2607.27259",
+          "2612.30879"
+        ],
+        "cosine_similarity": 0.862
+      },
+      {
+        "concept_a": "Scalability",
+        "papers_a": [
+          "2611.36857",
+          "2612.05654"
+        ],
+        "concept_b": "verification_scalability",
+        "papers_b": [
+          "2612.05654"
+        ],
+        "cosine_similarity": 0.8605
+      },
+      {
+        "concept_a": "Symbolic_Simulation_Time_Cost",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Verification_Time",
+        "papers_b": [
+          "2607.27259",
+          "2612.30879"
+        ],
+        "cosine_similarity": 0.8602
+      },
+      {
+        "concept_a": "Verification_Time",
+        "papers_a": [
+          "2607.27259",
+          "2612.30879"
+        ],
+        "concept_b": "verification_scalability",
+        "papers_b": [
+          "2612.05654"
+        ],
+        "cosine_similarity": 0.8494
+      },
+      {
+        "concept_a": "Peak_Live_Nodes_Memory",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Proof_Time",
+        "papers_b": [
+          "2611.36857"
+        ],
+        "cosine_similarity": 0.8461
+      },
+      {
+        "concept_a": "Reusable_Theorem_Library",
+        "papers_a": [
+          "2607.27259"
+        ],
+        "concept_b": "automated_invariant_inference",
+        "papers_b": [
+          "2612.05654"
+        ],
+        "cosine_similarity": 0.8447
+      },
+      {
+        "concept_a": "Proof_Time",
+        "papers_a": [
+          "2611.36857"
+        ],
+        "concept_b": "Symbolic_Simulation_Time_Cost",
+        "papers_b": [
+          "2612.30879"
+        ],
+        "cosine_similarity": 0.8416
+      },
+      {
+        "concept_a": "Module_Hierarchy_Preservation",
+        "papers_a": [
+          "2611.36857"
+        ],
+        "concept_b": "Reusable_Theorem_Library",
+        "papers_b": [
+          "2607.27259"
+        ],
+        "cosine_similarity": 0.8415
+      },
+      {
+        "concept_a": "Runtime",
+        "papers_a": [
+          "2611.36857"
+        ],
+        "concept_b": "Scalability",
+        "papers_b": [
+          "2611.36857",
+          "2612.05654"
+        ],
+        "cosine_similarity": 0.8353
+      },
+      {
+        "concept_a": "O_n4_BDD_Bound",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Proof_Time",
+        "papers_b": [
+          "2611.36857"
+        ],
+        "cosine_similarity": 0.8328
+      },
+      {
+        "concept_a": "Proof_Time",
+        "papers_a": [
+          "2611.36857"
+        ],
+        "concept_b": "Reusable_Theorem_Library",
+        "papers_b": [
+          "2607.27259"
+        ],
+        "cosine_similarity": 0.8265
+      },
+      {
+        "concept_a": "Formalization",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Runtime",
+        "papers_b": [
+          "2611.36857"
+        ],
+        "cosine_similarity": 0.8262
+      },
+      {
+        "concept_a": "Accumulated_Proof_Knowledge",
+        "papers_a": [
+          "2607.27259"
+        ],
+        "concept_b": "automated_invariant_inference",
+        "papers_b": [
+          "2612.05654"
+        ],
+        "cosine_similarity": 0.8244
+      },
+      {
+        "concept_a": "Proof_Time",
+        "papers_a": [
+          "2611.36857"
+        ],
+        "concept_b": "Single_Cycle_Proof",
+        "papers_b": [
+          "2607.27259"
+        ],
+        "cosine_similarity": 0.8237
+      },
+      {
+        "concept_a": "O_n4_BDD_Bound",
+        "papers_a": [
+          "2612.30879"
+        ],
+        "concept_b": "Single_Cycle_Proof",
+        "papers_b": [
+          "2607.27259"
+        ],
+        "cosine_similarity": 0.8221
+      }
+    ],
+    "multi_hop_monotonic_chains": [],
+    "tightest_bound_frontiers": [
+      {
+        "frontier_bound": "Constant_Carry_In",
+        "chain_nodes": [
+          "Constant_Carry_In",
+          "Polynomial_Verification_Cost",
+          "Verification_Time"
+        ],
+        "hops": 2,
+        "conditions": "CoSA with n=2k",
+        "summary": "Using a constant carry-in in the CoSA tightens the polynomial verification cost to a lower order compared to previous bounds.",
+        "edges": [
+          {
+            "claim_id": "2612_30879_011382fe5e5f",
+            "paper_id": "2612.30879",
+            "source": "Constant_Carry_In",
+            "target": "Polynomial_Verification_Cost",
+            "conditions": "CoSA with n=2k"
+          },
+          {
+            "claim_id": "2612_30879_07d882f8de47",
+            "paper_id": "2612.30879",
+            "source": "Polynomial_Verification_Cost",
+            "target": "Verification_Time",
+            "conditions": "Ripple_Carry_Adder, Conditional_Sum_Adder, Carry_Lookahead_Adder"
+          }
+        ]
+      },
+      {
+        "frontier_bound": "Formalization",
+        "chain_nodes": [
+          "Formalization",
+          "Upper_Bounds"
+        ],
+        "hops": 1,
+        "conditions": "Kogge-Stone and Ladner-Fischer networks",
+        "summary": "The formalization yields tighter upper bounds of O(n3) instead of O(n4) for Kogge-Stone and Ladner-Fischer networks.",
+        "edges": [
+          {
+            "claim_id": "2612_30879_983bbf0bf8e5",
+            "paper_id": "2612.30879",
+            "source": "Formalization",
+            "target": "Upper_Bounds",
+            "conditions": "Kogge-Stone and Ladner-Fischer networks"
+          }
+        ]
+      },
+      {
+        "frontier_bound": "Kogge_Stone_and_Ladner_Fischer_networks",
+        "chain_nodes": [
+          "Kogge_Stone_and_Ladner_Fischer_networks",
+          "O_n4_BDD_Bound"
+        ],
+        "hops": 1,
+        "conditions": "Kogge-Stone and Ladner-Fischer networks",
+        "summary": "The formalization in Lean 4 yields tighter upper bounds of O(n3) instead of O(n4) for the Kogge-Stone and Ladner-Fischer networks.",
+        "edges": [
+          {
+            "claim_id": "2612_30879_563866675b74",
+            "paper_id": "2612.30879",
+            "source": "Kogge_Stone_and_Ladner_Fischer_networks",
+            "target": "O_n4_BDD_Bound",
+            "conditions": "Kogge-Stone and Ladner-Fischer networks"
+          }
+        ]
+      }
+    ],
+    "explicit_contradictions": [],
+    "regime_dependent_tensions": []
+  }
+}

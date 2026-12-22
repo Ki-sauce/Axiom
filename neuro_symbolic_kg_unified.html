@@ -1,0 +1,334 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 780px;
+                 background-color: #0f172a;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "CircuitProver", "label": "CircuitProver", "margin": 12, "shape": "box", "title": "\u003cb\u003eCircuitProver\u003c/b\u003e\u003cbr\u003ePapers (1): 2607.27259"}, {"borderWidth": 2.5, "color": {"background": "#1e293b", "border": "#facc15", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Verification_Time", "label": "Verification Time", "margin": 12, "shape": "box", "title": "\u003cb\u003eVerification_Time\u003c/b\u003e\u003cbr\u003ePapers (2): 2607.27259, 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Combinational_Design", "label": "Combinational\nDesign", "margin": 12, "shape": "box", "title": "\u003cb\u003eCombinational_Design\u003c/b\u003e\u003cbr\u003ePapers (1): 2607.27259"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Single_Cycle_Proof", "label": "Single Cycle Proof", "margin": 12, "shape": "box", "title": "\u003cb\u003eSingle_Cycle_Proof\u003c/b\u003e\u003cbr\u003ePapers (1): 2607.27259"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Reusable_Theorem_Library", "label": "Reusable Theorem\nLibrary", "margin": 12, "shape": "box", "title": "\u003cb\u003eReusable_Theorem_Library\u003c/b\u003e\u003cbr\u003ePapers (1): 2607.27259"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Accumulated_Proof_Knowledge", "label": "Accumulated Proof\nKnowledge", "margin": 12, "shape": "box", "title": "\u003cb\u003eAccumulated_Proof_Knowledge\u003c/b\u003e\u003cbr\u003ePapers (1): 2607.27259"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Speculated_IRs", "label": "Speculated IRs", "margin": 12, "shape": "box", "title": "\u003cb\u003eSpeculated_IRs\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Runtime", "label": "Runtime", "margin": 12, "shape": "box", "title": "\u003cb\u003eRuntime\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Module_Hierarchy_Preservation", "label": "Module Hierarchy\nPreservation", "margin": 12, "shape": "box", "title": "\u003cb\u003eModule_Hierarchy_Preservation\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Proof_Time", "label": "Proof Time", "margin": 12, "shape": "box", "title": "\u003cb\u003eProof_Time\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Definition_Reuse", "label": "Definition Reuse", "margin": 12, "shape": "box", "title": "\u003cb\u003eDefinition_Reuse\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "TheoremV", "label": "TheoremV", "margin": 12, "shape": "box", "title": "\u003cb\u003eTheoremV\u003c/b\u003e\u003cbr\u003ePapers (1): 2611.36857"}, {"borderWidth": 2.5, "color": {"background": "#1e293b", "border": "#facc15", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Scalability", "label": "Scalability", "margin": 12, "shape": "box", "title": "\u003cb\u003eScalability\u003c/b\u003e\u003cbr\u003ePapers (2): 2611.36857, 2612.05654"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "automated_invariant_inference", "label": "automated\ninvariant\ninference", "margin": 12, "shape": "box", "title": "\u003cb\u003eautomated_invariant_inference\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.05654"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "verification_scalability", "label": "verification\nscalability", "margin": 12, "shape": "box", "title": "\u003cb\u003everification_scalability\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.05654"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "TENSORLEAN_Auto_Invariant_Inference", "label": "TENSORLEAN Auto\nInvariant\nInference", "margin": 12, "shape": "box", "title": "\u003cb\u003eTENSORLEAN_Auto_Invariant_Inference\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.05654"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Constant_Carry_In", "label": "Constant Carry In", "margin": 12, "shape": "box", "title": "\u003cb\u003eConstant_Carry_In\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Polynomial_Verification_Cost", "label": "Polynomial\nVerification Cost", "margin": 12, "shape": "box", "title": "\u003cb\u003ePolynomial_Verification_Cost\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Kogge_Stone_and_Ladner_Fischer_networks", "label": "Kogge Stone and\nLadner Fischer\nnetworks", "margin": 12, "shape": "box", "title": "\u003cb\u003eKogge_Stone_and_Ladner_Fischer_networks\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "O_n4_BDD_Bound", "label": "O n4 BDD Bound", "margin": 12, "shape": "box", "title": "\u003cb\u003eO_n4_BDD_Bound\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Symbolic_Simulation_Time_Cost", "label": "Symbolic\nSimulation Time\nCost", "margin": 12, "shape": "box", "title": "\u003cb\u003eSymbolic_Simulation_Time_Cost\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Peak_Live_Nodes_Memory", "label": "Peak Live Nodes\nMemory", "margin": 12, "shape": "box", "title": "\u003cb\u003ePeak_Live_Nodes_Memory\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Formalization", "label": "Formalization", "margin": 12, "shape": "box", "title": "\u003cb\u003eFormalization\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}, {"borderWidth": 1.5, "color": {"background": "#1e293b", "border": "#475569", "highlight": {"background": "#334155", "border": "#ffffff"}}, "font": {"color": "#f8fafc"}, "id": "Upper_Bounds", "label": "Upper Bounds", "margin": 12, "shape": "box", "title": "\u003cb\u003eUpper_Bounds\u003c/b\u003e\u003cbr\u003ePapers (1): 2612.30879"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": {"color": "#f97316", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#f97316", "size": 11, "strokeWidth": 0}, "from": "CircuitProver", "label": "MONOTONIC_NEG", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2607_27259_0ca2ba63d057 (2607.27259)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_NEG\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e CircuitProver reduces the verification time compared to the vanilla agent.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e General_Scope\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"Compared with the vanilla agent, it reduces the average number of proof rounds by 50.0%, verification time by 23.2%, and proof LoC by 16.3%.\"", "to": "Verification_Time", "width": 2.5}, {"arrows": "to", "color": {"color": "#94a3b8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#94a3b8", "size": 11, "strokeWidth": 0}, "from": "Combinational_Design", "label": "REQUIRES", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2607_27259_34ecbbf048e9 (2607.27259)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e REQUIRES\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e For combinational designs, the proof planning process requires focusing on proving the correctness of the underlying computation within one cycle.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e General_Scope\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"For combinational designs, which do not involve state evolution across cycles, the agent focuses on proving the correctness of the underlying computation within one cycle.\"", "to": "Single_Cycle_Proof", "width": 2.5}, {"arrows": "to", "color": {"color": "#f97316", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#f97316", "size": 11, "strokeWidth": 0}, "from": "Reusable_Theorem_Library", "label": "MONOTONIC_NEG", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2607_27259_58fd7921c200 (2607.27259)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_NEG\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Using a reusable theorem library reduces verification time for processor-level modules.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e four processor-level modules\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"CircuitProver reduces aggregate verification time...relative to the vanilla agent\"", "to": "Verification_Time", "width": 2.5}, {"arrows": "to", "color": {"color": "#f97316", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#f97316", "size": 11, "strokeWidth": 0}, "from": "Accumulated_Proof_Knowledge", "label": "MONOTONIC_NEG", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2607_27259_cb3d564c8c73 (2607.27259)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_NEG\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Accumulated proof knowledge reduces verification time by 23.2% across related verification tasks.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e related verification tasks\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"Ablation studies show that accumulated proof knowledge reduces redundant proof construction across related verification tasks, reducing proof length by 16.3% and verification time by 23.2%.\"", "to": "Verification_Time", "width": 2.5}, {"arrows": "to", "color": {"color": "#f97316", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#f97316", "size": 11, "strokeWidth": 0}, "from": "Speculated_IRs", "label": "MONOTONIC_NEG", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2611_36857_19a56f5be3fc (2611.36857)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_NEG\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Speculated IRs reduce runtime by up to 47.6% on arithmetic units.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e arithmetic_units\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"Speculated IRs cut runtime by up to 47.6% on arithmetic units and enable full proofs for fma and PicoRV32.\"", "to": "Runtime", "width": 2.5}, {"arrows": "to", "color": {"color": "#f97316", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#f97316", "size": 11, "strokeWidth": 0}, "from": "Module_Hierarchy_Preservation", "label": "MONOTONIC_NEG", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2611_36857_2497930a47c4 (2611.36857)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_NEG\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Preserving module hierarchy reduces proof time compared to flattening the RTL.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e flattened fmul RTL\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"While it still compiles, proof time increases from 7h 58m to 13h 20m.\"", "to": "Proof_Time", "width": 2.5}, {"arrows": "to", "color": {"color": "#94a3b8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#94a3b8", "size": 11, "strokeWidth": 0}, "from": "Module_Hierarchy_Preservation", "label": "REQUIRES", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2611_36857_94a1aded89cb (2611.36857)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e REQUIRES\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Preserving module hierarchy in the RTL-to-Lean compiler requires definition reuse to support sharing of definitions across module instances.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e General_Scope\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"This allows module instances to share definitions, avoiding the code growth caused by fully expanding each instance.\"", "to": "Definition_Reuse", "width": 2.5}, {"arrows": "to", "color": {"color": "#22c55e", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#22c55e", "size": 11, "strokeWidth": 0}, "from": "TheoremV", "label": "MONOTONIC_POS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2611_36857_d895da0bd223 (2611.36857)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_POS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e TheoremV surpasses HEC in scalability for verifying complex arithmetic benchmarks.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e fmul, fdiv, fma, and CMAC\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"TheoremV avoids circuit unrolling by combining algebraic abstraction and inductive reasoning in Lean 4, closing endto-end proofs for fmul, fdiv, fma, and CMAC in 6h 48m to 29h 39m across all inputs.\"", "to": "Scalability", "width": 2.5}, {"arrows": "to", "color": {"color": "#22c55e", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#22c55e", "size": 11, "strokeWidth": 0}, "from": "automated_invariant_inference", "label": "MONOTONIC_POS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_05654_7f686651c3f7 (2612.05654)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_POS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Automated invariant inference and user-provided assertion hints scale verification of production kernels.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e production kernels with symbolic bounds and data-dependent loops\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"To scale this sound reasoning to production kernels, TEN- SORLEAN supports automated invariant inference and userprovided assertion hints.\"", "to": "verification_scalability", "width": 2.5}, {"arrows": "to", "color": {"color": "#22c55e", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#22c55e", "size": 11, "strokeWidth": 0}, "from": "TENSORLEAN_Auto_Invariant_Inference", "label": "MONOTONIC_POS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_05654_83c12de2cdf0 (2612.05654)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_POS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Automatically inferring tile-loop invariants and decomposing proof goals via user-provided assertion hints improves scalability for verifying GPU kernels.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"For scalability, TENSORLEAN further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints.\"", "to": "Scalability", "width": 2.5}, {"arrows": "to", "color": {"color": "#38bdf8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#38bdf8", "size": 11, "strokeWidth": 0}, "from": "Constant_Carry_In", "label": "TIGHTENS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_30879_011382fe5e5f (2612.30879)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e TIGHTENS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Using a constant carry-in in the CoSA tightens the polynomial verification cost to a lower order compared to previous bounds.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e CoSA with n=2k\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"For the CoSA with n= 2k, every internal signal is the sum or the carry of a bit range with a constant carry-in, so Section V-A gives its size.\"", "to": "Polynomial_Verification_Cost", "width": 2.5}, {"arrows": "to", "color": {"color": "#38bdf8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#38bdf8", "size": 11, "strokeWidth": 0}, "from": "Polynomial_Verification_Cost", "label": "TIGHTENS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_30879_07d882f8de47 (2612.30879)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e TIGHTENS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Proving polynomial verification cost for adders tightens the upper bound on verification time.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e Ripple_Carry_Adder, Conditional_Sum_Adder, Carry_Lookahead_Adder\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"we prove exact BDD sizes, functional correctness and polynomial verification cost for the Ripple Carry Adder (RCA), the Conditional Sum Adder (CoSA) and the Carry Lookahead Adder (CLA) over any prefix network, for every width\"", "to": "Verification_Time", "width": 2.5}, {"arrows": "to", "color": {"color": "#38bdf8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#38bdf8", "size": 11, "strokeWidth": 0}, "from": "Kogge_Stone_and_Ladner_Fischer_networks", "label": "TIGHTENS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_30879_563866675b74 (2612.30879)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e TIGHTENS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e The formalization in Lean 4 yields tighter upper bounds of O(n3) instead of O(n4) for the Kogge-Stone and Ladner-Fischer networks.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e Kogge-Stone and Ladner-Fischer networks\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"We show tighter upper bounds for several adders, e.g., O(n3) instead of O(n4) for the Kogge-Stone and Ladner- Fischer networks\"", "to": "O_n4_BDD_Bound", "width": 2.5}, {"arrows": "to", "color": {"color": "#22c55e", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#22c55e", "size": 11, "strokeWidth": 0}, "from": "Symbolic_Simulation_Time_Cost", "label": "MONOTONIC_POS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_30879_6038f2b7266b (2612.30879)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e MONOTONIC_POS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e Since each step of an ITE call creates at most one node, the memory measured by the peak number of live nodes is bounded by the time cost.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e Circuit symbolic simulation using BDD ITE operations\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"Since each step of an ITE call creates at most one node, the memory is bounded by the time.\"", "to": "Peak_Live_Nodes_Memory", "width": 2.5}, {"arrows": "to", "color": {"color": "#38bdf8", "highlight": "#ffffff", "hover": "#ffffff"}, "font": {"align": "horizontal", "background": "rgba(15, 23, 42, 0.90)", "color": "#38bdf8", "size": 11, "strokeWidth": 0}, "from": "Formalization", "label": "TIGHTENS", "title": "\u003cb\u003eClaim:\u003c/b\u003e 2612_30879_983bbf0bf8e5 (2612.30879)\u003cbr\u003e\u003cb\u003eRelation:\u003c/b\u003e TIGHTENS\u003cbr\u003e\u003cb\u003eSummary:\u003c/b\u003e The formalization yields tighter upper bounds of O(n3) instead of O(n4) for Kogge-Stone and Ladner-Fischer networks.\u003cbr\u003e\u003cb\u003eConditions:\u003c/b\u003e Kogge-Stone and Ladner-Fischer networks\u003cbr\u003e\u003cb\u003eEvidence:\u003c/b\u003e \"The formalization yields tighter upper bounds, O(n3) instead of O(n4) for the Kogge-Stone and Ladner-Fischer networks\"", "to": "Upper_Bounds", "width": 2.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"shapeProperties": {"borderRadius": 8}}, "edges": {"arrows": {"to": {"enabled": true, "scaleFactor": 0.9}}, "smooth": {"enabled": true, "type": "dynamic", "roundness": 0.35}}, "physics": {"enabled": true, "solver": "barnesHut", "barnesHut": {"gravitationalConstant": -22000, "centralGravity": 0.06, "springLength": 280, "springConstant": 0.025, "damping": 0.25, "avoidOverlap": 1.0}, "stabilization": {"enabled": true, "iterations": 1200, "updateInterval": 50, "fit": true}}, "interaction": {"hover": true, "navigationButtons": true, "keyboard": true, "tooltipDelay": 120}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+    <div style="position:fixed;top:16px;right:16px;z-index:9999;background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:10px;padding:12px 14px;color:#f8fafc;font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,0.45);pointer-events:none;">
+      <div style="font-weight:600;margin-bottom:6px;color:#e2e8f0;">Relations</div>
+      <div><span style="display:inline-block;width:14px;height:3px;background:#22c55e;vertical-align:middle;margin-right:8px;"></span>MONOTONIC_POS (increases)</div>
+      <div><span style="display:inline-block;width:14px;height:3px;background:#f97316;vertical-align:middle;margin-right:8px;"></span>MONOTONIC_NEG (decreases)</div>
+      <div><span style="display:inline-block;width:14px;height:3px;background:#38bdf8;vertical-align:middle;margin-right:8px;"></span>TIGHTENS (bound/spec)</div>
+      <div><span style="display:inline-block;width:14px;height:3px;background:#94a3b8;vertical-align:middle;margin-right:8px;"></span>REQUIRES (precondition)</div>
+      <div><span style="display:inline-block;width:14px;height:3px;background:#ef4444;vertical-align:middle;margin-right:8px;"></span>CONTRADICTS (conflict/bug)</div>
+      <div style="border-top:1px solid #334155;margin:8px 0 6px 0;padding-top:6px;font-weight:600;color:#e2e8f0;">Nodes</div>
+      <div><span style="display:inline-block;width:10px;height:10px;border:2px solid #facc15;border-radius:3px;background:#1e293b;vertical-align:middle;margin-right:8px;"></span>Cross-paper shared hub</div>
+      <div><span style="display:inline-block;width:10px;height:10px;border:1.5px solid #475569;border-radius:3px;background:#1e293b;vertical-align:middle;margin-right:8px;"></span>Single-paper concept</div>
+    </div>
+    
+</body>
+</html>
