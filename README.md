@@ -15,35 +15,51 @@ The core design principle is **separation of responsibilities**: neural models p
 
 ```mermaid
 flowchart TB
-    subgraph Ingestion ["1. Ingestion & Retrieval (CPU)"]
-        A[arXiv PDFs] --> B[PyMuPDF + NFKC Chunker\nAbbrev-Aware Split + Noise/Code Filter]
-        B --> C[SciBERT Prototype Ranker\nTop-K Candidate Chunks]
+    subgraph Ingestion ["1. Ingestion & Retrieval · CPU"]
+        direction TB
+        A["arXiv PDFs"] --> B["PyMuPDF + NFKC Chunker<br/>Abbrev-Aware Split · Noise/Code Filter"]
+        B --> C["SciBERT Prototype Ranker<br/>Top-K Candidate Chunks"]
     end
 
     subgraph Neural ["2. Extraction & Grounding"]
-        C --> D[LLM Extractor\nLocal 4-bit Qwen or OpenAI-Compat HTTPS]
-        D --> E[raw_decode JSON Parser +\nStemmed Grounding & Polarity Gate]
-        E -->|Ungrounded / Polarity Flip| R1[Rejected + Telemetry]
+        direction TB
+        C --> D["LLM Extractor<br/>Local 4-bit Qwen or OpenAI-Compat HTTPS"]
+        D --> E["raw_decode JSON Parser<br/>Stemmed Grounding & Polarity Gate"]
+        E -- "Ungrounded / Polarity Flip" --> R1["Rejected + Telemetry"]
     end
 
     subgraph Resolution ["3. Auditable Entity Resolution"]
-        E -->|Grounded| F[SciBERT Cosine Sim >= 0.90\nExact / Stem Jaccard / LLM Confirm]
-        F --> L[(CONCEPT_MERGE_AUDIT_LOG)]
+        direction TB
+        E -- "Grounded" --> F["SciBERT Cosine Sim >= 0.90<br/>Exact / Stem Jaccard / LLM Confirm"]
+        F --> L[("CONCEPT_MERGE_AUDIT_LOG")]
     end
 
-    subgraph Symbolic ["4. Machine-Checked Graph Gate (Lean 4)"]
-        F --> G[Local Connected Component\nScope-Compatible Edges]
-        G --> H[Precompiled KGVerify.olean\nPer-Paper Optimistic Batch]
-        H -->|Batch Fail| I[Sequential Isolation Fallback]
-        I -->|Cycle / Conflict| R2[Rejected]
+    subgraph Symbolic ["4. Machine-Checked Graph Gate · Lean 4"]
+        direction TB
+        F --> G["Local Connected Component<br/>Scope-Compatible Edges"]
+        G --> H["Precompiled KGVerify.olean<br/>Per-Paper Optimistic Batch"]
+        H -- "Batch Fail" --> I["Sequential Isolation Fallback"]
+        I -- "Cycle / Conflict" --> R2["Rejected"]
     end
 
     subgraph Storage ["5. Persistence & Artifacts"]
-        H -->|Pass| K[(Kùzu Graph DB\nConcept / Claim / CLAIM_LINK)]
-        I -->|Pass| K
-        K --> M[Cross-Paper Analytics\nJSON + Markdown + Audit Log]
-        K --> N[PyVis Interactive HTML Graph]
+        direction TB
+        H -- "Pass" --> K[("Kùzu Graph DB<br/>Concept · Claim · CLAIM_LINK")]
+        I -- "Pass" --> K
+        K --> M["Cross-Paper Analytics<br/>JSON + Markdown + Audit Log"]
+        K --> N["PyVis Interactive HTML Graph"]
     end
+
+    classDef stage fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
+    classDef store fill:#eff6ff,stroke:#3b82f6,stroke-width:1.5px,color:#1e3a8a
+    classDef reject fill:#fef2f2,stroke:#ef4444,stroke-width:1.5px,color:#991b1b
+    classDef artifact fill:#f0fdf4,stroke:#22c55e,stroke-width:1.5px,color:#166534
+
+    class A,B,C,D,E,F,G,H,I stage
+    class L,K store
+    class R1,R2 reject
+    class M,N artifact
+
 ```
 
 ### Pipeline Stages
