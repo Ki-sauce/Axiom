@@ -216,7 +216,7 @@ Upload `neuro_symbolic_kg_export.json` and set `NEW_CHUNKS_PER_PAPER = 0` to re-
 
 ## Repository Contents
 
-* `neuro_symbolic_kg.ipynb` — 9-cell end-to-end pipeline (Lean 4 `.olean` precompilation + meta-theorems, 11-case unit suite, JSON hydration, incremental ingestion, PyVis visualization, and analytics export).
+* `axiom.ipynb` — 10-cell end-to-end pipeline (Lean 4 `.olean` precompilation + meta-theorems, 11-case unit suite, JSON hydration, incremental ingestion, PyVis visualization, and analytics export).
 * `neuro_symbolic_kg_export.json` — Verified graph snapshot, analytics, and `concept_merge_audit_log`.
 * `neuro_symbolic_kg_report.md` — Generated Markdown report from the unified run.
 * `docs/index.html` — Standalone interactive PyVis graph served via GitHub Pages.
